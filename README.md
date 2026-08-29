@@ -26,19 +26,6 @@ An intermediate/debugging version where several coefficients (`g10, g20, g21, h2
 ### `M4_prac.py` — Full Degree-1 + Degree-2 Field (Final)
 The complete and corrected version: computes and **combines** both degree-1 (`f1`) and degree-2 (`f2`) fields into a total field `f = f1 + f2`, and plots the combined result with a diverging colormap (`RdBu_r`) for clearer visualization of positive/negative field regions.
 
-### 'Output:'
-M1 — Degree-1 Field
-The output is a simple, smooth field that varies only with latitude, not longitude — it appears as horizontal bands running east-west across the map, symmetric about the equator. This is because only the axial term (g10) is non-zero; g11 and h11 are zero, so there's no longitude dependence. It's essentially a synthetic dipole field, similar to a simplified model of Earth's main magnetic field.
-
-M2 — Degree-1 + Degree-2 Coefficients Introduced
-Although degree-2 coefficients are now defined and f2 is calculated, the plotted output (f1) is still degree-1 only — the script never actually adds f2 into what it displays. Visually, the output looks similar to M1's banding, but now with longitude variation too, since g11 and h11 are non-zero this time. The title says "Degree-2 Spherical Harmonic Field," but the image shown doesn't yet include the degree-2 contribution — worth noting if you're documenting this as a progression.
-
-M3 — Degree-2 Terms Commented Out (Debug Step)
-Several coefficients are disabled and f2 isn't computed at all. There's also a duplicated g11 * P11 term folded into f1, so the output pattern is a distorted, incorrect version of the degree-1 field — visually similar in shape to M1/M2 but with altered amplitude due to the doubled term. This one's best described as an intermediate debugging step, not a scientifically meaningful result.
-
-M4 — Final Combined Field
-This is the only script that plots the true combined field, f = f1 + f2. The output is visibly more complex than the earlier plots — instead of simple latitude bands, you get a richer pattern with more localized highs and lows across both latitude and longitude, since degree-2 terms introduce additional structure (like the cos(2φ) and sin(2φ) terms creating four-fold longitude variation). The diverging RdBu_r colormap makes the positive/negative field regions clearly distinguishable — red for one polarity, blue for the other.
-
 ## Usage
 
 Run any script directly:
